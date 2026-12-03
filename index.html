@@ -136,8 +136,8 @@
 
   /* carousel */
   #carousel{
-    position:relative; width:100%; aspect-ratio:4/5;
-    max-height:min(380px, 38vh);
+    position:relative; width:100%; aspect-ratio:3/2;
+    max-height:min(640px, 75vh);
     border-radius:22px; overflow:hidden;
     background:linear-gradient(160deg, var(--sky), var(--sand));
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.6), 0 16px 36px -18px rgba(107,79,53,.5);
@@ -151,8 +151,14 @@
     pointer-events:none;
   }
   #carousel .slide.active{ opacity:1; pointer-events:auto; }
+  #carouselBg{
+    position:absolute; inset:0; z-index:0;
+    background-size:cover; background-position:center;
+    filter:blur(22px) brightness(.92) saturate(1.1); transform:scale(1.15);
+  }
+  #carousel .slide{ z-index:1; }
   #carousel .slide img{
-    width:100%; height:100%; object-fit:cover; display:block;
+    position:relative; width:100%; height:100%; object-fit:contain; display:block;
   }
   #carousel .slide video{
     width:100%; height:100%; object-fit:cover; display:block; background:#000;
@@ -246,6 +252,7 @@
   </div>
 
     <div id="carousel">
+<div id="carouselBg" aria-hidden="true"></div>
 <div class="slide active" data-idx="0" data-kind="photo"><img src="photos/photo_4@19-04-2026_22-14-50.jpg" alt="Blacktown Special Force &mdash; 19 Apr 2026" decoding="async"><span class="photo-date">19 Apr 2026</span></div>
 <div class="slide" data-idx="1" data-kind="photo"><img src="photos/photo_5@19-04-2026_22-14-50.jpg" alt="Blacktown Special Force &mdash; 19 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">19 Apr 2026</span></div>
 <div class="slide" data-idx="2" data-kind="photo"><img src="photos/photo_22@22-04-2026_08-22-43.jpg" alt="Blacktown Special Force &mdash; 22 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">22 Apr 2026</span></div>
@@ -680,11 +687,17 @@
       }
     }
   }
+  function syncCarouselBg(){
+    var bgEl=document.getElementById('carouselBg');
+    var fgImg=slides[curSlide] ? slides[curSlide].querySelector('img') : null;
+    if(bgEl && fgImg) bgEl.style.backgroundImage='url("'+fgImg.getAttribute('src')+'")';
+  }
   function goToSlide(i){
     slides[curSlide].classList.remove('active');
     pauseAllVideos();
     curSlide=(i+slides.length)%slides.length;
     slides[curSlide].classList.add('active');
+    syncCarouselBg();
     playActiveVideoIfAny();
     updateProgress();
   }
@@ -749,15 +762,17 @@
   });
 
   // Show the carousel straight away
-  try{ startCarouselAuto(); }catch(e){}
+  try{ syncCarouselBg(); startCarouselAuto(); }catch(e){}
 
   /* ---------- background music: Natalia's top 5 songs from her Spotify
      Wrapped, rotating in a loop with crossfades so there is never a
      silent gap between tracks (same system as canyoubelabit) ---------- */
-  var YT_VIDEO_IDS=['x_RYZsOfpKY','9nEp9eeGaJk','p-YnaSsGsPU','78wrful9cVU','gS9o1FAszdk'];
-  // order: 1) NOT CUTE ANYMORE - ILLIT  2) NOT ME - ILLIT
-  //        3) u + me = <3 - Olivia Rodrigo (lyric video)
-  //        4) drop dead - Olivia Rodrigo  5) The Man Who Can't Be Moved - The Script
+  var YT_VIDEO_IDS=['HP8qpxRpIW8','ANU0lVGfWyo','p-YnaSsGsPU','t_OyQhiqXgA','5TNDs_2Ar5g'];
+  // order: 1) NOT CUTE ANYMORE - ILLIT (official audio)  2) NOT ME - ILLIT (official audio)
+  //        3) u + me = <3 - Olivia Rodrigo (lyric video)  4) drop dead - Olivia Rodrigo (lyric video)
+  //        5) The Man Who Can't Be Moved - The Script (official audio)
+  // audio/lyric versions chosen on purpose: each starts straight into the song,
+  // with none of the intro breaks the music videos have
   var MASTER_VOLUME=45;
   var CROSSFADE_MS=3000;      // length of the fade between tracks
   var CROSSFADE_LEAD_S=4;     // start the fade this many seconds before a track ends
