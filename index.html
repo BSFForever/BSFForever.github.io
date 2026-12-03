@@ -157,6 +157,12 @@
   #carousel .slide video{
     width:100%; height:100%; object-fit:cover; display:block; background:#000;
   }
+  .photo-date{
+    position:absolute; left:10px; bottom:10px; z-index:2;
+    background:rgba(0,0,0,.55); color:#fff;
+    font-size:.68rem; font-weight:700; letter-spacing:.04em;
+    padding:4px 10px; border-radius:999px; backdrop-filter:blur(4px);
+  }
   /* native caption styling (works on browsers that render ::cue for <track>) */
   #carousel .slide video::cue{
     color:#ffe93b;
@@ -201,6 +207,21 @@
   .dots .fill{ height:100%; background:linear-gradient(90deg, var(--sky-deep), var(--sand-deep)); border-radius:999px; transition:width .4s ease; }
   .dots .count{ font-size:.7rem; font-weight:700; color:var(--sand-ink); letter-spacing:.03em; font-variant-numeric:tabular-nums; min-width:38px; }
 
+
+  /* music bar + sound toggle */
+  .music-bar{ display:flex; align-items:center; justify-content:center; gap:10px; margin:2px 0 14px; flex-wrap:wrap; }
+  .pill-btn{
+    font:inherit; font-weight:700; font-size:.85rem; color:var(--sand-ink);
+    background:var(--cream); border:2px solid var(--sand-deep); border-radius:999px;
+    padding:8px 18px; cursor:pointer; box-shadow:0 6px 16px -8px rgba(107,79,53,.45);
+  }
+  .pill-btn:active{ transform:scale(.97); }
+  .sound-hint-inline{ font-size:.8rem; font-weight:600; color:var(--ink-soft); }
+  @keyframes soundPulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.07);} }
+  .sound-pulse{ animation:soundPulse 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){
+    .sound-pulse{ animation:none; }
+  }
   @media (prefers-reduced-motion: reduce){
     .float-fish { animation:none !important; }
   }
@@ -225,17 +246,337 @@
   </div>
 
     <div id="carousel">
-<div class="slide active" data-idx="0" data-kind="photo"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span>Photos and videos from Year 43 are on their way.</span></div></div>
-<div class="slide" data-idx="1" data-kind="photo"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span>Blacktown Special Force · Year 43 (2026)</span></div></div>
-<div class="slide" data-idx="2" data-kind="photo"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><span>Memories coming soon.</span></div></div>
+<div class="slide active" data-idx="0" data-kind="photo"><img src="photos/photo_4@19-04-2026_22-14-50.jpg" alt="Blacktown Special Force &mdash; 19 Apr 2026" decoding="async"><span class="photo-date">19 Apr 2026</span></div>
+<div class="slide" data-idx="1" data-kind="photo"><img src="photos/photo_5@19-04-2026_22-14-50.jpg" alt="Blacktown Special Force &mdash; 19 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">19 Apr 2026</span></div>
+<div class="slide" data-idx="2" data-kind="photo"><img src="photos/photo_22@22-04-2026_08-22-43.jpg" alt="Blacktown Special Force &mdash; 22 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">22 Apr 2026</span></div>
+<div class="slide" data-idx="3" data-kind="photo"><img src="photos/photo_23@22-04-2026_09-02-17.jpg" alt="Blacktown Special Force &mdash; 22 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">22 Apr 2026</span></div>
+<div class="slide" data-idx="4" data-kind="photo"><img src="photos/photo_25@22-04-2026_20-28-27.jpg" alt="Blacktown Special Force &mdash; 22 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">22 Apr 2026</span></div>
+<div class="slide" data-idx="5" data-kind="photo"><img src="photos/photo_28@23-04-2026_12-12-29.jpg" alt="Blacktown Special Force &mdash; 23 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">23 Apr 2026</span></div>
+<div class="slide" data-idx="6" data-kind="photo"><img src="photos/photo_29@23-04-2026_23-50-56.jpg" alt="Blacktown Special Force &mdash; 23 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">23 Apr 2026</span></div>
+<div class="slide" data-idx="7" data-kind="photo"><img src="photos/photo_30@23-04-2026_23-50-56.jpg" alt="Blacktown Special Force &mdash; 23 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">23 Apr 2026</span></div>
+<div class="slide" data-idx="8" data-kind="photo"><img src="photos/photo_31@24-04-2026_12-05-45.jpg" alt="Blacktown Special Force &mdash; 24 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">24 Apr 2026</span></div>
+<div class="slide" data-idx="9" data-kind="photo"><img src="photos/photo_33@24-04-2026_12-05-45.jpg" alt="Blacktown Special Force &mdash; 24 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">24 Apr 2026</span></div>
+<div class="slide" data-idx="10" data-kind="photo"><img src="photos/photo_34@24-04-2026_12-05-45.jpg" alt="Blacktown Special Force &mdash; 24 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">24 Apr 2026</span></div>
+<div class="slide" data-idx="11" data-kind="photo"><img src="photos/photo_35@24-04-2026_12-05-46.jpg" alt="Blacktown Special Force &mdash; 24 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">24 Apr 2026</span></div>
+<div class="slide" data-idx="12" data-kind="photo"><img src="photos/photo_36@24-04-2026_12-05-46.jpg" alt="Blacktown Special Force &mdash; 24 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">24 Apr 2026</span></div>
+<div class="slide" data-idx="13" data-kind="photo"><img src="photos/photo_43@25-04-2026_11-18-15.jpg" alt="Blacktown Special Force &mdash; 25 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">25 Apr 2026</span></div>
+<div class="slide" data-idx="14" data-kind="photo"><img src="photos/photo_44@25-04-2026_14-20-48.jpg" alt="Blacktown Special Force &mdash; 25 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">25 Apr 2026</span></div>
+<div class="slide" data-idx="15" data-kind="photo"><img src="photos/photo_51@27-04-2026_13-55-17.jpg" alt="Blacktown Special Force &mdash; 27 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">27 Apr 2026</span></div>
+<div class="slide" data-idx="16" data-kind="photo"><img src="photos/photo_54@27-04-2026_16-43-18.jpg" alt="Blacktown Special Force &mdash; 27 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">27 Apr 2026</span></div>
+<div class="slide" data-idx="17" data-kind="photo"><img src="photos/photo_56@27-04-2026_16-55-12.jpg" alt="Blacktown Special Force &mdash; 27 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">27 Apr 2026</span></div>
+<div class="slide" data-idx="18" data-kind="photo"><img src="photos/photo_57@27-04-2026_16-55-12.jpg" alt="Blacktown Special Force &mdash; 27 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">27 Apr 2026</span></div>
+<div class="slide" data-idx="19" data-kind="photo"><img src="photos/photo_60@27-04-2026_16-55-12.jpg" alt="Blacktown Special Force &mdash; 27 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">27 Apr 2026</span></div>
+<div class="slide" data-idx="20" data-kind="photo"><img src="photos/photo_61@27-04-2026_19-08-49.jpg" alt="Blacktown Special Force &mdash; 27 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">27 Apr 2026</span></div>
+<div class="slide" data-idx="21" data-kind="photo"><img src="photos/photo_66@29-04-2026_14-11-17.jpg" alt="Blacktown Special Force &mdash; 29 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">29 Apr 2026</span></div>
+<div class="slide" data-idx="22" data-kind="photo"><img src="photos/photo_67@29-04-2026_21-47-37.jpg" alt="Blacktown Special Force &mdash; 29 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">29 Apr 2026</span></div>
+<div class="slide" data-idx="23" data-kind="photo"><img src="photos/photo_69@30-04-2026_13-51-22.jpg" alt="Blacktown Special Force &mdash; 30 Apr 2026" loading="lazy" decoding="async"><span class="photo-date">30 Apr 2026</span></div>
+<div class="slide" data-idx="24" data-kind="photo"><img src="photos/photo_75@01-05-2026_11-09-36.jpg" alt="Blacktown Special Force &mdash; 01 May 2026" loading="lazy" decoding="async"><span class="photo-date">01 May 2026</span></div>
+<div class="slide" data-idx="25" data-kind="photo"><img src="photos/photo_77@01-05-2026_11-11-42.jpg" alt="Blacktown Special Force &mdash; 01 May 2026" loading="lazy" decoding="async"><span class="photo-date">01 May 2026</span></div>
+<div class="slide" data-idx="26" data-kind="photo"><img src="photos/photo_80@03-05-2026_15-10-48.jpg" alt="Blacktown Special Force &mdash; 03 May 2026" loading="lazy" decoding="async"><span class="photo-date">03 May 2026</span></div>
+<div class="slide" data-idx="27" data-kind="photo"><img src="photos/photo_88@04-05-2026_11-53-46.jpg" alt="Blacktown Special Force &mdash; 04 May 2026" loading="lazy" decoding="async"><span class="photo-date">04 May 2026</span></div>
+<div class="slide" data-idx="28" data-kind="photo"><img src="photos/photo_90@04-05-2026_13-44-07.jpg" alt="Blacktown Special Force &mdash; 04 May 2026" loading="lazy" decoding="async"><span class="photo-date">04 May 2026</span></div>
+<div class="slide" data-idx="29" data-kind="photo"><img src="photos/photo_92@04-05-2026_16-37-19.jpg" alt="Blacktown Special Force &mdash; 04 May 2026" loading="lazy" decoding="async"><span class="photo-date">04 May 2026</span></div>
+<div class="slide" data-idx="30" data-kind="photo"><img src="photos/photo_93@04-05-2026_22-59-18.jpg" alt="Blacktown Special Force &mdash; 04 May 2026" loading="lazy" decoding="async"><span class="photo-date">04 May 2026</span></div>
+<div class="slide" data-idx="31" data-kind="photo"><img src="photos/photo_97@05-05-2026_14-00-44.jpg" alt="Blacktown Special Force &mdash; 05 May 2026" loading="lazy" decoding="async"><span class="photo-date">05 May 2026</span></div>
+<div class="slide" data-idx="32" data-kind="photo"><img src="photos/photo_98@05-05-2026_14-01-35.jpg" alt="Blacktown Special Force &mdash; 05 May 2026" loading="lazy" decoding="async"><span class="photo-date">05 May 2026</span></div>
+<div class="slide" data-idx="33" data-kind="photo"><img src="photos/photo_100@06-05-2026_14-45-54.jpg" alt="Blacktown Special Force &mdash; 06 May 2026" loading="lazy" decoding="async"><span class="photo-date">06 May 2026</span></div>
+<div class="slide" data-idx="34" data-kind="photo"><img src="photos/photo_101@06-05-2026_15-30-07.jpg" alt="Blacktown Special Force &mdash; 06 May 2026" loading="lazy" decoding="async"><span class="photo-date">06 May 2026</span></div>
+<div class="slide" data-idx="35" data-kind="photo"><img src="photos/photo_102@06-05-2026_15-30-07.jpg" alt="Blacktown Special Force &mdash; 06 May 2026" loading="lazy" decoding="async"><span class="photo-date">06 May 2026</span></div>
+<div class="slide" data-idx="36" data-kind="photo"><img src="photos/photo_103@06-05-2026_15-30-07.jpg" alt="Blacktown Special Force &mdash; 06 May 2026" loading="lazy" decoding="async"><span class="photo-date">06 May 2026</span></div>
+<div class="slide" data-idx="37" data-kind="photo"><img src="photos/photo_105@06-05-2026_18-17-19.jpg" alt="Blacktown Special Force &mdash; 06 May 2026" loading="lazy" decoding="async"><span class="photo-date">06 May 2026</span></div>
+<div class="slide" data-idx="38" data-kind="photo"><img src="photos/photo_108@07-05-2026_15-31-33.jpg" alt="Blacktown Special Force &mdash; 07 May 2026" loading="lazy" decoding="async"><span class="photo-date">07 May 2026</span></div>
+<div class="slide" data-idx="39" data-kind="photo"><img src="photos/photo_110@07-05-2026_20-33-32.jpg" alt="Blacktown Special Force &mdash; 07 May 2026" loading="lazy" decoding="async"><span class="photo-date">07 May 2026</span></div>
+<div class="slide" data-idx="40" data-kind="photo"><img src="photos/photo_114@08-05-2026_12-58-39.jpg" alt="Blacktown Special Force &mdash; 08 May 2026" loading="lazy" decoding="async"><span class="photo-date">08 May 2026</span></div>
+<div class="slide" data-idx="41" data-kind="photo"><img src="photos/photo_116@09-05-2026_13-01-53.jpg" alt="Blacktown Special Force &mdash; 09 May 2026" loading="lazy" decoding="async"><span class="photo-date">09 May 2026</span></div>
+<div class="slide" data-idx="42" data-kind="photo"><img src="photos/photo_130@10-05-2026_11-20-52.jpg" alt="Blacktown Special Force &mdash; 10 May 2026" loading="lazy" decoding="async"><span class="photo-date">10 May 2026</span></div>
+<div class="slide" data-idx="43" data-kind="photo"><img src="photos/photo_132@10-05-2026_16-17-45.jpg" alt="Blacktown Special Force &mdash; 10 May 2026" loading="lazy" decoding="async"><span class="photo-date">10 May 2026</span></div>
+<div class="slide" data-idx="44" data-kind="photo"><img src="photos/photo_136@11-05-2026_14-19-13.jpg" alt="Blacktown Special Force &mdash; 11 May 2026" loading="lazy" decoding="async"><span class="photo-date">11 May 2026</span></div>
+<div class="slide" data-idx="45" data-kind="photo"><img src="photos/photo_137@11-05-2026_17-14-46.jpg" alt="Blacktown Special Force &mdash; 11 May 2026" loading="lazy" decoding="async"><span class="photo-date">11 May 2026</span></div>
+<div class="slide" data-idx="46" data-kind="photo"><img src="photos/photo_142@12-05-2026_15-19-35.jpg" alt="Blacktown Special Force &mdash; 12 May 2026" loading="lazy" decoding="async"><span class="photo-date">12 May 2026</span></div>
+<div class="slide" data-idx="47" data-kind="photo"><img src="photos/photo_143@12-05-2026_17-53-41.jpg" alt="Blacktown Special Force &mdash; 12 May 2026" loading="lazy" decoding="async"><span class="photo-date">12 May 2026</span></div>
+<div class="slide" data-idx="48" data-kind="photo"><img src="photos/photo_155@16-05-2026_00-48-06.jpg" alt="Blacktown Special Force &mdash; 16 May 2026" loading="lazy" decoding="async"><span class="photo-date">16 May 2026</span></div>
+<div class="slide" data-idx="49" data-kind="photo"><img src="photos/photo_158@17-05-2026_14-53-16.jpg" alt="Blacktown Special Force &mdash; 17 May 2026" loading="lazy" decoding="async"><span class="photo-date">17 May 2026</span></div>
+<div class="slide" data-idx="50" data-kind="photo"><img src="photos/photo_160@18-05-2026_21-10-15.jpg" alt="Blacktown Special Force &mdash; 18 May 2026" loading="lazy" decoding="async"><span class="photo-date">18 May 2026</span></div>
+<div class="slide" data-idx="51" data-kind="photo"><img src="photos/photo_162@20-05-2026_14-11-31.jpg" alt="Blacktown Special Force &mdash; 20 May 2026" loading="lazy" decoding="async"><span class="photo-date">20 May 2026</span></div>
+<div class="slide" data-idx="52" data-kind="photo"><img src="photos/photo_164@20-05-2026_17-07-27.jpg" alt="Blacktown Special Force &mdash; 20 May 2026" loading="lazy" decoding="async"><span class="photo-date">20 May 2026</span></div>
+<div class="slide" data-idx="53" data-kind="photo"><img src="photos/photo_165@20-05-2026_21-04-06.jpg" alt="Blacktown Special Force &mdash; 20 May 2026" loading="lazy" decoding="async"><span class="photo-date">20 May 2026</span></div>
+<div class="slide" data-idx="54" data-kind="photo"><img src="photos/photo_169@22-05-2026_16-10-09.jpg" alt="Blacktown Special Force &mdash; 22 May 2026" loading="lazy" decoding="async"><span class="photo-date">22 May 2026</span></div>
+<div class="slide" data-idx="55" data-kind="photo"><img src="photos/photo_172@22-05-2026_16-11-12.jpg" alt="Blacktown Special Force &mdash; 22 May 2026" loading="lazy" decoding="async"><span class="photo-date">22 May 2026</span></div>
+<div class="slide" data-idx="56" data-kind="photo"><img src="photos/photo_173@22-05-2026_18-28-59.jpg" alt="Blacktown Special Force &mdash; 22 May 2026" loading="lazy" decoding="async"><span class="photo-date">22 May 2026</span></div>
+<div class="slide" data-idx="57" data-kind="photo"><img src="photos/photo_175@22-05-2026_23-48-50.jpg" alt="Blacktown Special Force &mdash; 22 May 2026" loading="lazy" decoding="async"><span class="photo-date">22 May 2026</span></div>
+<div class="slide" data-idx="58" data-kind="photo"><img src="photos/photo_181@24-05-2026_16-54-27.jpg" alt="Blacktown Special Force &mdash; 24 May 2026" loading="lazy" decoding="async"><span class="photo-date">24 May 2026</span></div>
+<div class="slide" data-idx="59" data-kind="photo"><img src="photos/photo_188@25-05-2026_17-14-14.jpg" alt="Blacktown Special Force &mdash; 25 May 2026" loading="lazy" decoding="async"><span class="photo-date">25 May 2026</span></div>
+<div class="slide" data-idx="60" data-kind="photo"><img src="photos/photo_189@25-05-2026_21-56-20.jpg" alt="Blacktown Special Force &mdash; 25 May 2026" loading="lazy" decoding="async"><span class="photo-date">25 May 2026</span></div>
+<div class="slide" data-idx="61" data-kind="photo"><img src="photos/photo_193@26-05-2026_15-59-03.jpg" alt="Blacktown Special Force &mdash; 26 May 2026" loading="lazy" decoding="async"><span class="photo-date">26 May 2026</span></div>
+<div class="slide" data-idx="62" data-kind="photo"><img src="photos/photo_196@27-05-2026_08-21-43.jpg" alt="Blacktown Special Force &mdash; 27 May 2026" loading="lazy" decoding="async"><span class="photo-date">27 May 2026</span></div>
+<div class="slide" data-idx="63" data-kind="photo"><img src="photos/photo_201@28-05-2026_21-07-40.jpg" alt="Blacktown Special Force &mdash; 28 May 2026" loading="lazy" decoding="async"><span class="photo-date">28 May 2026</span></div>
+<div class="slide" data-idx="64" data-kind="photo"><img src="photos/photo_204@29-05-2026_11-10-10.jpg" alt="Blacktown Special Force &mdash; 29 May 2026" loading="lazy" decoding="async"><span class="photo-date">29 May 2026</span></div>
+<div class="slide" data-idx="65" data-kind="photo"><img src="photos/photo_205@29-05-2026_11-10-10.jpg" alt="Blacktown Special Force &mdash; 29 May 2026" loading="lazy" decoding="async"><span class="photo-date">29 May 2026</span></div>
+<div class="slide" data-idx="66" data-kind="photo"><img src="photos/photo_206@29-05-2026_15-11-44.jpg" alt="Blacktown Special Force &mdash; 29 May 2026" loading="lazy" decoding="async"><span class="photo-date">29 May 2026</span></div>
+<div class="slide" data-idx="67" data-kind="photo"><img src="photos/photo_209@29-05-2026_19-36-37.jpg" alt="Blacktown Special Force &mdash; 29 May 2026" loading="lazy" decoding="async"><span class="photo-date">29 May 2026</span></div>
+<div class="slide" data-idx="68" data-kind="photo"><img src="photos/photo_211@29-05-2026_20-05-51.jpg" alt="Blacktown Special Force &mdash; 29 May 2026" loading="lazy" decoding="async"><span class="photo-date">29 May 2026</span></div>
+<div class="slide" data-idx="69" data-kind="photo"><img src="photos/photo_213@30-05-2026_15-05-26.jpg" alt="Blacktown Special Force &mdash; 30 May 2026" loading="lazy" decoding="async"><span class="photo-date">30 May 2026</span></div>
+<div class="slide" data-idx="70" data-kind="photo"><img src="photos/photo_219@01-06-2026_14-15-30.jpg" alt="Blacktown Special Force &mdash; 01 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">01 Jun 2026</span></div>
+<div class="slide" data-idx="71" data-kind="photo"><img src="photos/photo_234@03-06-2026_18-45-15.jpg" alt="Blacktown Special Force &mdash; 03 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">03 Jun 2026</span></div>
+<div class="slide" data-idx="72" data-kind="photo"><img src="photos/photo_235@03-06-2026_19-34-11.jpg" alt="Blacktown Special Force &mdash; 03 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">03 Jun 2026</span></div>
+<div class="slide" data-idx="73" data-kind="photo"><img src="photos/photo_236@04-06-2026_19-35-30.jpg" alt="Blacktown Special Force &mdash; 04 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">04 Jun 2026</span></div>
+<div class="slide" data-idx="74" data-kind="photo"><img src="photos/photo_237@04-06-2026_21-20-44.jpg" alt="Blacktown Special Force &mdash; 04 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">04 Jun 2026</span></div>
+<div class="slide" data-idx="75" data-kind="photo"><img src="photos/photo_243@06-06-2026_00-25-17.jpg" alt="Blacktown Special Force &mdash; 06 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">06 Jun 2026</span></div>
+<div class="slide" data-idx="76" data-kind="photo"><img src="photos/photo_250@06-06-2026_17-06-28.jpg" alt="Blacktown Special Force &mdash; 06 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">06 Jun 2026</span></div>
+<div class="slide" data-idx="77" data-kind="photo"><img src="photos/photo_252@06-06-2026_17-06-28.jpg" alt="Blacktown Special Force &mdash; 06 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">06 Jun 2026</span></div>
+<div class="slide" data-idx="78" data-kind="photo"><img src="photos/photo_255@06-06-2026_17-06-28.jpg" alt="Blacktown Special Force &mdash; 06 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">06 Jun 2026</span></div>
+<div class="slide" data-idx="79" data-kind="photo"><img src="photos/photo_264@06-06-2026_18-55-37.jpg" alt="Blacktown Special Force &mdash; 06 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">06 Jun 2026</span></div>
+<div class="slide" data-idx="80" data-kind="photo"><img src="photos/photo_268@08-06-2026_17-49-48.jpg" alt="Blacktown Special Force &mdash; 08 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">08 Jun 2026</span></div>
+<div class="slide" data-idx="81" data-kind="photo"><img src="photos/photo_274@09-06-2026_15-14-07.jpg" alt="Blacktown Special Force &mdash; 09 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">09 Jun 2026</span></div>
+<div class="slide" data-idx="82" data-kind="photo"><img src="photos/photo_275@09-06-2026_18-15-41.jpg" alt="Blacktown Special Force &mdash; 09 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">09 Jun 2026</span></div>
+<div class="slide" data-idx="83" data-kind="photo"><img src="photos/photo_276@10-06-2026_15-21-44.jpg" alt="Blacktown Special Force &mdash; 10 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">10 Jun 2026</span></div>
+<div class="slide" data-idx="84" data-kind="photo"><img src="photos/photo_277@10-06-2026_17-17-07.jpg" alt="Blacktown Special Force &mdash; 10 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">10 Jun 2026</span></div>
+<div class="slide" data-idx="85" data-kind="photo"><img src="photos/photo_279@11-06-2026_19-00-54.jpg" alt="Blacktown Special Force &mdash; 11 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">11 Jun 2026</span></div>
+<div class="slide" data-idx="86" data-kind="photo"><img src="photos/photo_280@12-06-2026_16-26-02.jpg" alt="Blacktown Special Force &mdash; 12 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">12 Jun 2026</span></div>
+<div class="slide" data-idx="87" data-kind="photo"><img src="photos/photo_281@12-06-2026_16-56-52.jpg" alt="Blacktown Special Force &mdash; 12 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">12 Jun 2026</span></div>
+<div class="slide" data-idx="88" data-kind="photo"><img src="photos/photo_282@12-06-2026_20-09-01.jpg" alt="Blacktown Special Force &mdash; 12 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">12 Jun 2026</span></div>
+<div class="slide" data-idx="89" data-kind="photo"><img src="photos/photo_283@13-06-2026_12-54-12.jpg" alt="Blacktown Special Force &mdash; 13 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">13 Jun 2026</span></div>
+<div class="slide" data-idx="90" data-kind="photo"><img src="photos/photo_284@14-06-2026_16-25-04.jpg" alt="Blacktown Special Force &mdash; 14 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">14 Jun 2026</span></div>
+<div class="slide" data-idx="91" data-kind="photo"><img src="photos/photo_285@14-06-2026_16-34-37.jpg" alt="Blacktown Special Force &mdash; 14 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">14 Jun 2026</span></div>
+<div class="slide" data-idx="92" data-kind="photo"><img src="photos/photo_286@14-06-2026_16-51-30.jpg" alt="Blacktown Special Force &mdash; 14 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">14 Jun 2026</span></div>
+<div class="slide" data-idx="93" data-kind="photo"><img src="photos/photo_287@14-06-2026_16-55-30.jpg" alt="Blacktown Special Force &mdash; 14 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">14 Jun 2026</span></div>
+<div class="slide" data-idx="94" data-kind="photo"><img src="photos/photo_292@15-06-2026_12-49-16.jpg" alt="Blacktown Special Force &mdash; 15 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">15 Jun 2026</span></div>
+<div class="slide" data-idx="95" data-kind="photo"><img src="photos/photo_299@15-06-2026_12-49-16.jpg" alt="Blacktown Special Force &mdash; 15 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">15 Jun 2026</span></div>
+<div class="slide" data-idx="96" data-kind="photo"><img src="photos/photo_305@15-06-2026_12-59-34.jpg" alt="Blacktown Special Force &mdash; 15 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">15 Jun 2026</span></div>
+<div class="slide" data-idx="97" data-kind="photo"><img src="photos/photo_308@15-06-2026_18-44-40.jpg" alt="Blacktown Special Force &mdash; 15 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">15 Jun 2026</span></div>
+<div class="slide" data-idx="98" data-kind="photo"><img src="photos/photo_309@15-06-2026_20-02-14.jpg" alt="Blacktown Special Force &mdash; 15 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">15 Jun 2026</span></div>
+<div class="slide" data-idx="99" data-kind="photo"><img src="photos/photo_311@16-06-2026_18-31-13.jpg" alt="Blacktown Special Force &mdash; 16 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">16 Jun 2026</span></div>
+<div class="slide" data-idx="100" data-kind="photo"><img src="photos/photo_314@17-06-2026_15-17-43.jpg" alt="Blacktown Special Force &mdash; 17 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">17 Jun 2026</span></div>
+<div class="slide" data-idx="101" data-kind="photo"><img src="photos/photo_317@18-06-2026_18-21-38.jpg" alt="Blacktown Special Force &mdash; 18 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">18 Jun 2026</span></div>
+<div class="slide" data-idx="102" data-kind="photo"><img src="photos/photo_318@18-06-2026_18-21-47.jpg" alt="Blacktown Special Force &mdash; 18 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">18 Jun 2026</span></div>
+<div class="slide" data-idx="103" data-kind="photo"><img src="photos/photo_321@19-06-2026_15-09-02.jpg" alt="Blacktown Special Force &mdash; 19 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">19 Jun 2026</span></div>
+<div class="slide" data-idx="104" data-kind="photo"><img src="photos/photo_322@19-06-2026_16-36-27.jpg" alt="Blacktown Special Force &mdash; 19 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">19 Jun 2026</span></div>
+<div class="slide" data-idx="105" data-kind="photo"><img src="photos/photo_323@19-06-2026_20-50-37.jpg" alt="Blacktown Special Force &mdash; 19 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">19 Jun 2026</span></div>
+<div class="slide" data-idx="106" data-kind="photo"><img src="photos/photo_324@19-06-2026_20-58-18.jpg" alt="Blacktown Special Force &mdash; 19 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">19 Jun 2026</span></div>
+<div class="slide" data-idx="107" data-kind="photo"><img src="photos/photo_328@20-06-2026_15-14-13.jpg" alt="Blacktown Special Force &mdash; 20 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">20 Jun 2026</span></div>
+<div class="slide" data-idx="108" data-kind="photo"><img src="photos/photo_337@21-06-2026_13-45-00.jpg" alt="Blacktown Special Force &mdash; 21 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">21 Jun 2026</span></div>
+<div class="slide" data-idx="109" data-kind="photo"><img src="photos/photo_341@22-06-2026_12-58-42.jpg" alt="Blacktown Special Force &mdash; 22 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">22 Jun 2026</span></div>
+<div class="slide" data-idx="110" data-kind="photo"><img src="photos/photo_343@23-06-2026_13-47-47.jpg" alt="Blacktown Special Force &mdash; 23 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">23 Jun 2026</span></div>
+<div class="slide" data-idx="111" data-kind="photo"><img src="photos/photo_346@23-06-2026_17-17-59.jpg" alt="Blacktown Special Force &mdash; 23 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">23 Jun 2026</span></div>
+<div class="slide" data-idx="112" data-kind="photo"><img src="photos/photo_350@23-06-2026_21-59-51.jpg" alt="Blacktown Special Force &mdash; 23 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">23 Jun 2026</span></div>
+<div class="slide" data-idx="113" data-kind="photo"><img src="photos/photo_351@24-06-2026_08-25-05.jpg" alt="Blacktown Special Force &mdash; 24 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">24 Jun 2026</span></div>
+<div class="slide" data-idx="114" data-kind="photo"><img src="photos/photo_356@24-06-2026_15-37-31.jpg" alt="Blacktown Special Force &mdash; 24 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">24 Jun 2026</span></div>
+<div class="slide" data-idx="115" data-kind="photo"><img src="photos/photo_358@24-06-2026_17-16-14.jpg" alt="Blacktown Special Force &mdash; 24 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">24 Jun 2026</span></div>
+<div class="slide" data-idx="116" data-kind="photo"><img src="photos/photo_373@25-06-2026_16-31-37.jpg" alt="Blacktown Special Force &mdash; 25 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">25 Jun 2026</span></div>
+<div class="slide" data-idx="117" data-kind="photo"><img src="photos/photo_374@26-06-2026_17-47-51.jpg" alt="Blacktown Special Force &mdash; 26 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">26 Jun 2026</span></div>
+<div class="slide" data-idx="118" data-kind="photo"><img src="photos/photo_375@27-06-2026_12-54-41.jpg" alt="Blacktown Special Force &mdash; 27 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">27 Jun 2026</span></div>
+<div class="slide" data-idx="119" data-kind="photo"><img src="photos/photo_381@28-06-2026_17-34-09.jpg" alt="Blacktown Special Force &mdash; 28 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">28 Jun 2026</span></div>
+<div class="slide" data-idx="120" data-kind="photo"><img src="photos/photo_388@29-06-2026_21-49-54.jpg" alt="Blacktown Special Force &mdash; 29 Jun 2026" loading="lazy" decoding="async"><span class="photo-date">29 Jun 2026</span></div>
+<div class="slide" data-idx="121" data-kind="photo"><img src="photos/photo_389@01-07-2026_11-19-17.jpg" alt="Blacktown Special Force &mdash; 01 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">01 Jul 2026</span></div>
+<div class="slide" data-idx="122" data-kind="photo"><img src="photos/photo_390@01-07-2026_16-48-25.jpg" alt="Blacktown Special Force &mdash; 01 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">01 Jul 2026</span></div>
+<div class="slide" data-idx="123" data-kind="photo"><img src="photos/photo_393@01-07-2026_23-16-43.jpg" alt="Blacktown Special Force &mdash; 01 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">01 Jul 2026</span></div>
+<div class="slide" data-idx="124" data-kind="photo"><img src="photos/photo_398@02-07-2026_10-21-12.jpg" alt="Blacktown Special Force &mdash; 02 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">02 Jul 2026</span></div>
+<div class="slide" data-idx="125" data-kind="photo"><img src="photos/photo_400@02-07-2026_20-02-58.jpg" alt="Blacktown Special Force &mdash; 02 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">02 Jul 2026</span></div>
+<div class="slide" data-idx="126" data-kind="photo"><img src="photos/photo_405@03-07-2026_14-03-35.jpg" alt="Blacktown Special Force &mdash; 03 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">03 Jul 2026</span></div>
+<div class="slide" data-idx="127" data-kind="photo"><img src="photos/photo_409@03-07-2026_20-45-30.jpg" alt="Blacktown Special Force &mdash; 03 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">03 Jul 2026</span></div>
+<div class="slide" data-idx="128" data-kind="photo"><img src="photos/photo_410@03-07-2026_21-48-06.jpg" alt="Blacktown Special Force &mdash; 03 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">03 Jul 2026</span></div>
+<div class="slide" data-idx="129" data-kind="photo"><img src="photos/photo_411@03-07-2026_21-48-07.jpg" alt="Blacktown Special Force &mdash; 03 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">03 Jul 2026</span></div>
+<div class="slide" data-idx="130" data-kind="photo"><img src="photos/photo_412@04-07-2026_10-01-47.jpg" alt="Blacktown Special Force &mdash; 04 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">04 Jul 2026</span></div>
+<div class="slide" data-idx="131" data-kind="photo"><img src="photos/photo_414@04-07-2026_10-45-23.jpg" alt="Blacktown Special Force &mdash; 04 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">04 Jul 2026</span></div>
+<div class="slide" data-idx="132" data-kind="photo"><img src="photos/photo_415@04-07-2026_12-16-31.jpg" alt="Blacktown Special Force &mdash; 04 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">04 Jul 2026</span></div>
+<div class="slide" data-idx="133" data-kind="photo"><img src="photos/photo_422@05-07-2026_18-06-38.jpg" alt="Blacktown Special Force &mdash; 05 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">05 Jul 2026</span></div>
+<div class="slide" data-idx="134" data-kind="photo"><img src="photos/photo_423@05-07-2026_18-14-35.jpg" alt="Blacktown Special Force &mdash; 05 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">05 Jul 2026</span></div>
+<div class="slide" data-idx="135" data-kind="photo"><img src="photos/photo_427@05-07-2026_19-38-29.jpg" alt="Blacktown Special Force &mdash; 05 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">05 Jul 2026</span></div>
+<div class="slide" data-idx="136" data-kind="photo"><img src="photos/photo_434@06-07-2026_09-39-21.jpg" alt="Blacktown Special Force &mdash; 06 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">06 Jul 2026</span></div>
+<div class="slide" data-idx="137" data-kind="photo"><img src="photos/photo_437@07-07-2026_16-19-29.jpg" alt="Blacktown Special Force &mdash; 07 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">07 Jul 2026</span></div>
+<div class="slide" data-idx="138" data-kind="photo"><img src="photos/photo_439@07-07-2026_16-19-40.jpg" alt="Blacktown Special Force &mdash; 07 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">07 Jul 2026</span></div>
+<div class="slide" data-idx="139" data-kind="photo"><img src="photos/photo_443@07-07-2026_21-16-52.jpg" alt="Blacktown Special Force &mdash; 07 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">07 Jul 2026</span></div>
+<div class="slide" data-idx="140" data-kind="photo"><img src="photos/photo_444@07-07-2026_21-26-38.jpg" alt="Blacktown Special Force &mdash; 07 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">07 Jul 2026</span></div>
+<div class="slide" data-idx="141" data-kind="photo"><img src="photos/photo_445@07-07-2026_21-26-44.jpg" alt="Blacktown Special Force &mdash; 07 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">07 Jul 2026</span></div>
+<div class="slide" data-idx="142" data-kind="photo"><img src="photos/photo_448@08-07-2026_08-34-34.jpg" alt="Blacktown Special Force &mdash; 08 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">08 Jul 2026</span></div>
+<div class="slide" data-idx="143" data-kind="photo"><img src="photos/photo_450@08-07-2026_17-38-05.jpg" alt="Blacktown Special Force &mdash; 08 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">08 Jul 2026</span></div>
+<div class="slide" data-idx="144" data-kind="photo"><img src="photos/photo_451@08-07-2026_18-52-00.jpg" alt="Blacktown Special Force &mdash; 08 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">08 Jul 2026</span></div>
+<div class="slide" data-idx="145" data-kind="photo"><img src="photos/photo_456@09-07-2026_17-29-01.jpg" alt="Blacktown Special Force &mdash; 09 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">09 Jul 2026</span></div>
+<div class="slide" data-idx="146" data-kind="photo"><img src="photos/photo_458@11-07-2026_15-11-20.jpg" alt="Blacktown Special Force &mdash; 11 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">11 Jul 2026</span></div>
+<div class="slide" data-idx="147" data-kind="photo"><img src="photos/photo_462@14-07-2026_14-16-45.jpg" alt="Blacktown Special Force &mdash; 14 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">14 Jul 2026</span></div>
+<div class="slide" data-idx="148" data-kind="photo"><img src="photos/photo_466@15-07-2026_13-36-31.jpg" alt="Blacktown Special Force &mdash; 15 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">15 Jul 2026</span></div>
+<div class="slide" data-idx="149" data-kind="photo"><img src="photos/photo_472@16-07-2026_20-55-54.jpg" alt="Blacktown Special Force &mdash; 16 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">16 Jul 2026</span></div>
+<div class="slide" data-idx="150" data-kind="photo"><img src="photos/photo_475@17-07-2026_21-34-33.jpg" alt="Blacktown Special Force &mdash; 17 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">17 Jul 2026</span></div>
+<div class="slide" data-idx="151" data-kind="photo"><img src="photos/photo_504@21-07-2026_14-16-06.jpg" alt="Blacktown Special Force &mdash; 21 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">21 Jul 2026</span></div>
+<div class="slide" data-idx="152" data-kind="photo"><img src="photos/photo_520@24-07-2026_13-48-35.jpg" alt="Blacktown Special Force &mdash; 24 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">24 Jul 2026</span></div>
+<div class="slide" data-idx="153" data-kind="photo"><img src="photos/photo_522@24-07-2026_15-36-29.jpg" alt="Blacktown Special Force &mdash; 24 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">24 Jul 2026</span></div>
+<div class="slide" data-idx="154" data-kind="photo"><img src="photos/photo_526@25-07-2026_17-33-36.jpg" alt="Blacktown Special Force &mdash; 25 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">25 Jul 2026</span></div>
+<div class="slide" data-idx="155" data-kind="photo"><img src="photos/photo_527@25-07-2026_19-51-32.jpg" alt="Blacktown Special Force &mdash; 25 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">25 Jul 2026</span></div>
+<div class="slide" data-idx="156" data-kind="photo"><img src="photos/photo_528@25-07-2026_19-51-33.jpg" alt="Blacktown Special Force &mdash; 25 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">25 Jul 2026</span></div>
+<div class="slide" data-idx="157" data-kind="photo"><img src="photos/photo_529@25-07-2026_19-51-33.jpg" alt="Blacktown Special Force &mdash; 25 Jul 2026" loading="lazy" decoding="async"><span class="photo-date">25 Jul 2026</span></div>
+<div class="slide" data-idx="158" data-kind="photo"><img src="photos/photo_541@03-08-2026_14-56-42.jpg" alt="Blacktown Special Force &mdash; 03 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">03 Aug 2026</span></div>
+<div class="slide" data-idx="159" data-kind="photo"><img src="photos/photo_542@05-08-2026_10-27-19.jpg" alt="Blacktown Special Force &mdash; 05 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">05 Aug 2026</span></div>
+<div class="slide" data-idx="160" data-kind="photo"><img src="photos/photo_546@06-08-2026_18-32-18.jpg" alt="Blacktown Special Force &mdash; 06 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">06 Aug 2026</span></div>
+<div class="slide" data-idx="161" data-kind="photo"><img src="photos/photo_547@06-08-2026_19-18-34.jpg" alt="Blacktown Special Force &mdash; 06 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">06 Aug 2026</span></div>
+<div class="slide" data-idx="162" data-kind="photo"><img src="photos/photo_548@06-08-2026_19-18-34.jpg" alt="Blacktown Special Force &mdash; 06 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">06 Aug 2026</span></div>
+<div class="slide" data-idx="163" data-kind="photo"><img src="photos/photo_553@07-08-2026_20-08-34.jpg" alt="Blacktown Special Force &mdash; 07 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">07 Aug 2026</span></div>
+<div class="slide" data-idx="164" data-kind="photo"><img src="photos/photo_555@08-08-2026_12-31-03.jpg" alt="Blacktown Special Force &mdash; 08 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">08 Aug 2026</span></div>
+<div class="slide" data-idx="165" data-kind="photo"><img src="photos/photo_557@08-08-2026_12-31-04.jpg" alt="Blacktown Special Force &mdash; 08 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">08 Aug 2026</span></div>
+<div class="slide" data-idx="166" data-kind="photo"><img src="photos/photo_560@09-08-2026_16-10-43.jpg" alt="Blacktown Special Force &mdash; 09 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">09 Aug 2026</span></div>
+<div class="slide" data-idx="167" data-kind="photo"><img src="photos/photo_562@09-08-2026_16-43-01.jpg" alt="Blacktown Special Force &mdash; 09 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">09 Aug 2026</span></div>
+<div class="slide" data-idx="168" data-kind="photo"><img src="photos/photo_563@09-08-2026_16-51-48.jpg" alt="Blacktown Special Force &mdash; 09 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">09 Aug 2026</span></div>
+<div class="slide" data-idx="169" data-kind="photo"><img src="photos/photo_567@09-08-2026_16-51-50.jpg" alt="Blacktown Special Force &mdash; 09 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">09 Aug 2026</span></div>
+<div class="slide" data-idx="170" data-kind="photo"><img src="photos/photo_596@18-08-2026_18-38-28.jpg" alt="Blacktown Special Force &mdash; 18 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">18 Aug 2026</span></div>
+<div class="slide" data-idx="171" data-kind="photo"><img src="photos/photo_599@18-08-2026_21-19-17.jpg" alt="Blacktown Special Force &mdash; 18 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">18 Aug 2026</span></div>
+<div class="slide" data-idx="172" data-kind="photo"><img src="photos/photo_605@20-08-2026_17-52-52.jpg" alt="Blacktown Special Force &mdash; 20 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">20 Aug 2026</span></div>
+<div class="slide" data-idx="173" data-kind="photo"><img src="photos/photo_613@22-08-2026_17-37-32.jpg" alt="Blacktown Special Force &mdash; 22 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">22 Aug 2026</span></div>
+<div class="slide" data-idx="174" data-kind="photo"><img src="photos/photo_620@23-08-2026_14-42-32.jpg" alt="Blacktown Special Force &mdash; 23 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">23 Aug 2026</span></div>
+<div class="slide" data-idx="175" data-kind="photo"><img src="photos/photo_621@23-08-2026_15-45-10.jpg" alt="Blacktown Special Force &mdash; 23 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">23 Aug 2026</span></div>
+<div class="slide" data-idx="176" data-kind="photo"><img src="photos/photo_636@29-08-2026_18-07-57.jpg" alt="Blacktown Special Force &mdash; 29 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">29 Aug 2026</span></div>
+<div class="slide" data-idx="177" data-kind="photo"><img src="photos/photo_642@30-08-2026_15-29-14.jpg" alt="Blacktown Special Force &mdash; 30 Aug 2026" loading="lazy" decoding="async"><span class="photo-date">30 Aug 2026</span></div>
+<div class="slide" data-idx="178" data-kind="photo"><img src="photos/photo_650@04-09-2026_21-51-06.jpg" alt="Blacktown Special Force &mdash; 04 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">04 Sep 2026</span></div>
+<div class="slide" data-idx="179" data-kind="photo"><img src="photos/photo_665@14-09-2026_18-05-04.jpg" alt="Blacktown Special Force &mdash; 14 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">14 Sep 2026</span></div>
+<div class="slide" data-idx="180" data-kind="photo"><img src="photos/photo_678@17-09-2026_17-09-25.jpg" alt="Blacktown Special Force &mdash; 17 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">17 Sep 2026</span></div>
+<div class="slide" data-idx="181" data-kind="photo"><img src="photos/photo_681@18-09-2026_17-33-44.jpg" alt="Blacktown Special Force &mdash; 18 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">18 Sep 2026</span></div>
+<div class="slide" data-idx="182" data-kind="photo"><img src="photos/photo_683@19-09-2026_15-46-21.jpg" alt="Blacktown Special Force &mdash; 19 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">19 Sep 2026</span></div>
+<div class="slide" data-idx="183" data-kind="photo"><img src="photos/photo_684@19-09-2026_18-10-23.jpg" alt="Blacktown Special Force &mdash; 19 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">19 Sep 2026</span></div>
+<div class="slide" data-idx="184" data-kind="photo"><img src="photos/photo_687@20-09-2026_13-48-28.jpg" alt="Blacktown Special Force &mdash; 20 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">20 Sep 2026</span></div>
+<div class="slide" data-idx="185" data-kind="photo"><img src="photos/photo_690@21-09-2026_16-08-10.jpg" alt="Blacktown Special Force &mdash; 21 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">21 Sep 2026</span></div>
+<div class="slide" data-idx="186" data-kind="photo"><img src="photos/photo_691@21-09-2026_17-07-50.jpg" alt="Blacktown Special Force &mdash; 21 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">21 Sep 2026</span></div>
+<div class="slide" data-idx="187" data-kind="photo"><img src="photos/photo_693@21-09-2026_18-07-26.jpg" alt="Blacktown Special Force &mdash; 21 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">21 Sep 2026</span></div>
+<div class="slide" data-idx="188" data-kind="photo"><img src="photos/photo_698@22-09-2026_15-55-41.jpg" alt="Blacktown Special Force &mdash; 22 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">22 Sep 2026</span></div>
+<div class="slide" data-idx="189" data-kind="photo"><img src="photos/photo_701@23-09-2026_17-01-18.jpg" alt="Blacktown Special Force &mdash; 23 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">23 Sep 2026</span></div>
+<div class="slide" data-idx="190" data-kind="photo"><img src="photos/photo_705@23-09-2026_22-26-12.jpg" alt="Blacktown Special Force &mdash; 23 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">23 Sep 2026</span></div>
+<div class="slide" data-idx="191" data-kind="photo"><img src="photos/photo_706@23-09-2026_22-27-20.jpg" alt="Blacktown Special Force &mdash; 23 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">23 Sep 2026</span></div>
+<div class="slide" data-idx="192" data-kind="photo"><img src="photos/photo_711@24-09-2026_19-15-41.jpg" alt="Blacktown Special Force &mdash; 24 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">24 Sep 2026</span></div>
+<div class="slide" data-idx="193" data-kind="photo"><img src="photos/photo_714@25-09-2026_17-21-40.jpg" alt="Blacktown Special Force &mdash; 25 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">25 Sep 2026</span></div>
+<div class="slide" data-idx="194" data-kind="photo"><img src="photos/photo_716@25-09-2026_18-37-27.jpg" alt="Blacktown Special Force &mdash; 25 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">25 Sep 2026</span></div>
+<div class="slide" data-idx="195" data-kind="photo"><img src="photos/photo_717@25-09-2026_19-56-53.jpg" alt="Blacktown Special Force &mdash; 25 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">25 Sep 2026</span></div>
+<div class="slide" data-idx="196" data-kind="photo"><img src="photos/photo_719@26-09-2026_11-05-34.jpg" alt="Blacktown Special Force &mdash; 26 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">26 Sep 2026</span></div>
+<div class="slide" data-idx="197" data-kind="photo"><img src="photos/photo_721@26-09-2026_17-59-59.jpg" alt="Blacktown Special Force &mdash; 26 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">26 Sep 2026</span></div>
+<div class="slide" data-idx="198" data-kind="photo"><img src="photos/photo_724@27-09-2026_14-04-43.jpg" alt="Blacktown Special Force &mdash; 27 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">27 Sep 2026</span></div>
+<div class="slide" data-idx="199" data-kind="photo"><img src="photos/photo_726@27-09-2026_15-37-54.jpg" alt="Blacktown Special Force &mdash; 27 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">27 Sep 2026</span></div>
+<div class="slide" data-idx="200" data-kind="photo"><img src="photos/photo_727@27-09-2026_16-57-32.jpg" alt="Blacktown Special Force &mdash; 27 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">27 Sep 2026</span></div>
+<div class="slide" data-idx="201" data-kind="photo"><img src="photos/photo_737@28-09-2026_13-59-52.jpg" alt="Blacktown Special Force &mdash; 28 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">28 Sep 2026</span></div>
+<div class="slide" data-idx="202" data-kind="photo"><img src="photos/photo_738@28-09-2026_15-45-40.jpg" alt="Blacktown Special Force &mdash; 28 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">28 Sep 2026</span></div>
+<div class="slide" data-idx="203" data-kind="photo"><img src="photos/photo_739@28-09-2026_16-56-26.jpg" alt="Blacktown Special Force &mdash; 28 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">28 Sep 2026</span></div>
+<div class="slide" data-idx="204" data-kind="photo"><img src="photos/photo_740@28-09-2026_17-43-35.jpg" alt="Blacktown Special Force &mdash; 28 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">28 Sep 2026</span></div>
+<div class="slide" data-idx="205" data-kind="photo"><img src="photos/photo_744@29-09-2026_16-48-20.jpg" alt="Blacktown Special Force &mdash; 29 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">29 Sep 2026</span></div>
+<div class="slide" data-idx="206" data-kind="photo"><img src="photos/photo_746@29-09-2026_20-01-43.jpg" alt="Blacktown Special Force &mdash; 29 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">29 Sep 2026</span></div>
+<div class="slide" data-idx="207" data-kind="photo"><img src="photos/photo_757@30-09-2026_18-40-30.jpg" alt="Blacktown Special Force &mdash; 30 Sep 2026" loading="lazy" decoding="async"><span class="photo-date">30 Sep 2026</span></div>
+<div class="slide" data-idx="208" data-kind="photo"><img src="photos/photo_759@01-10-2026_17-25-43.jpg" alt="Blacktown Special Force &mdash; 01 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">01 Oct 2026</span></div>
+<div class="slide" data-idx="209" data-kind="photo"><img src="photos/photo_760@01-10-2026_17-45-12.jpg" alt="Blacktown Special Force &mdash; 01 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">01 Oct 2026</span></div>
+<div class="slide" data-idx="210" data-kind="photo"><img src="photos/photo_761@01-10-2026_18-27-04.jpg" alt="Blacktown Special Force &mdash; 01 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">01 Oct 2026</span></div>
+<div class="slide" data-idx="211" data-kind="photo"><img src="photos/photo_773@02-10-2026_18-41-19.jpg" alt="Blacktown Special Force &mdash; 02 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">02 Oct 2026</span></div>
+<div class="slide" data-idx="212" data-kind="photo"><img src="photos/photo_775@02-10-2026_18-41-20.jpg" alt="Blacktown Special Force &mdash; 02 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">02 Oct 2026</span></div>
+<div class="slide" data-idx="213" data-kind="photo"><img src="photos/photo_779@03-10-2026_15-31-17.jpg" alt="Blacktown Special Force &mdash; 03 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">03 Oct 2026</span></div>
+<div class="slide" data-idx="214" data-kind="photo"><img src="photos/photo_780@03-10-2026_16-41-31.jpg" alt="Blacktown Special Force &mdash; 03 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">03 Oct 2026</span></div>
+<div class="slide" data-idx="215" data-kind="photo"><img src="photos/photo_783@03-10-2026_18-29-04.jpg" alt="Blacktown Special Force &mdash; 03 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">03 Oct 2026</span></div>
+<div class="slide" data-idx="216" data-kind="photo"><img src="photos/photo_784@04-10-2026_17-33-02.jpg" alt="Blacktown Special Force &mdash; 04 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">04 Oct 2026</span></div>
+<div class="slide" data-idx="217" data-kind="photo"><img src="photos/photo_787@04-10-2026_17-33-10.jpg" alt="Blacktown Special Force &mdash; 04 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">04 Oct 2026</span></div>
+<div class="slide" data-idx="218" data-kind="photo"><img src="photos/photo_793@04-10-2026_19-51-08.jpg" alt="Blacktown Special Force &mdash; 04 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">04 Oct 2026</span></div>
+<div class="slide" data-idx="219" data-kind="photo"><img src="photos/photo_797@05-10-2026_12-24-47.jpg" alt="Blacktown Special Force &mdash; 05 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">05 Oct 2026</span></div>
+<div class="slide" data-idx="220" data-kind="photo"><img src="photos/photo_798@05-10-2026_17-12-43.jpg" alt="Blacktown Special Force &mdash; 05 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">05 Oct 2026</span></div>
+<div class="slide" data-idx="221" data-kind="photo"><img src="photos/photo_802@06-10-2026_17-58-35.jpg" alt="Blacktown Special Force &mdash; 06 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">06 Oct 2026</span></div>
+<div class="slide" data-idx="222" data-kind="photo"><img src="photos/photo_803@06-10-2026_19-07-49.jpg" alt="Blacktown Special Force &mdash; 06 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">06 Oct 2026</span></div>
+<div class="slide" data-idx="223" data-kind="photo"><img src="photos/photo_808@07-10-2026_08-43-05.jpg" alt="Blacktown Special Force &mdash; 07 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">07 Oct 2026</span></div>
+<div class="slide" data-idx="224" data-kind="photo"><img src="photos/photo_813@08-10-2026_17-56-11.jpg" alt="Blacktown Special Force &mdash; 08 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">08 Oct 2026</span></div>
+<div class="slide" data-idx="225" data-kind="photo"><img src="photos/photo_814@08-10-2026_19-59-22.jpg" alt="Blacktown Special Force &mdash; 08 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">08 Oct 2026</span></div>
+<div class="slide" data-idx="226" data-kind="photo"><img src="photos/photo_817@09-10-2026_13-54-46.jpg" alt="Blacktown Special Force &mdash; 09 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">09 Oct 2026</span></div>
+<div class="slide" data-idx="227" data-kind="photo"><img src="photos/photo_818@09-10-2026_17-22-13.jpg" alt="Blacktown Special Force &mdash; 09 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">09 Oct 2026</span></div>
+<div class="slide" data-idx="228" data-kind="photo"><img src="photos/photo_820@09-10-2026_17-51-12.jpg" alt="Blacktown Special Force &mdash; 09 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">09 Oct 2026</span></div>
+<div class="slide" data-idx="229" data-kind="photo"><img src="photos/photo_821@10-10-2026_12-47-49.jpg" alt="Blacktown Special Force &mdash; 10 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">10 Oct 2026</span></div>
+<div class="slide" data-idx="230" data-kind="photo"><img src="photos/photo_824@10-10-2026_14-27-41.jpg" alt="Blacktown Special Force &mdash; 10 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">10 Oct 2026</span></div>
+<div class="slide" data-idx="231" data-kind="photo"><img src="photos/photo_825@11-10-2026_15-45-08.jpg" alt="Blacktown Special Force &mdash; 11 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">11 Oct 2026</span></div>
+<div class="slide" data-idx="232" data-kind="photo"><img src="photos/photo_826@11-10-2026_17-21-17.jpg" alt="Blacktown Special Force &mdash; 11 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">11 Oct 2026</span></div>
+<div class="slide" data-idx="233" data-kind="photo"><img src="photos/photo_831@12-10-2026_18-24-42.jpg" alt="Blacktown Special Force &mdash; 12 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">12 Oct 2026</span></div>
+<div class="slide" data-idx="234" data-kind="photo"><img src="photos/photo_834@13-10-2026_10-18-19.jpg" alt="Blacktown Special Force &mdash; 13 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">13 Oct 2026</span></div>
+<div class="slide" data-idx="235" data-kind="photo"><img src="photos/photo_837@13-10-2026_16-44-16.jpg" alt="Blacktown Special Force &mdash; 13 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">13 Oct 2026</span></div>
+<div class="slide" data-idx="236" data-kind="photo"><img src="photos/photo_839@13-10-2026_23-06-34.jpg" alt="Blacktown Special Force &mdash; 13 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">13 Oct 2026</span></div>
+<div class="slide" data-idx="237" data-kind="photo"><img src="photos/photo_840@14-10-2026_08-27-47.jpg" alt="Blacktown Special Force &mdash; 14 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">14 Oct 2026</span></div>
+<div class="slide" data-idx="238" data-kind="photo"><img src="photos/photo_841@14-10-2026_15-31-19.jpg" alt="Blacktown Special Force &mdash; 14 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">14 Oct 2026</span></div>
+<div class="slide" data-idx="239" data-kind="photo"><img src="photos/photo_844@14-10-2026_18-13-16.jpg" alt="Blacktown Special Force &mdash; 14 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">14 Oct 2026</span></div>
+<div class="slide" data-idx="240" data-kind="photo"><img src="photos/photo_845@14-10-2026_18-13-17.jpg" alt="Blacktown Special Force &mdash; 14 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">14 Oct 2026</span></div>
+<div class="slide" data-idx="241" data-kind="photo"><img src="photos/photo_848@15-10-2026_17-19-29.jpg" alt="Blacktown Special Force &mdash; 15 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">15 Oct 2026</span></div>
+<div class="slide" data-idx="242" data-kind="photo"><img src="photos/photo_851@15-10-2026_20-26-21.jpg" alt="Blacktown Special Force &mdash; 15 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">15 Oct 2026</span></div>
+<div class="slide" data-idx="243" data-kind="photo"><img src="photos/photo_856@16-10-2026_19-16-48.jpg" alt="Blacktown Special Force &mdash; 16 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">16 Oct 2026</span></div>
+<div class="slide" data-idx="244" data-kind="photo"><img src="photos/photo_857@16-10-2026_19-30-13.jpg" alt="Blacktown Special Force &mdash; 16 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">16 Oct 2026</span></div>
+<div class="slide" data-idx="245" data-kind="photo"><img src="photos/photo_858@16-10-2026_22-22-16.jpg" alt="Blacktown Special Force &mdash; 16 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">16 Oct 2026</span></div>
+<div class="slide" data-idx="246" data-kind="photo"><img src="photos/photo_863@17-10-2026_12-49-46.jpg" alt="Blacktown Special Force &mdash; 17 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">17 Oct 2026</span></div>
+<div class="slide" data-idx="247" data-kind="photo"><img src="photos/photo_864@17-10-2026_13-29-06.jpg" alt="Blacktown Special Force &mdash; 17 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">17 Oct 2026</span></div>
+<div class="slide" data-idx="248" data-kind="photo"><img src="photos/photo_866@18-10-2026_16-22-23.jpg" alt="Blacktown Special Force &mdash; 18 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">18 Oct 2026</span></div>
+<div class="slide" data-idx="249" data-kind="photo"><img src="photos/photo_867@18-10-2026_17-22-00.jpg" alt="Blacktown Special Force &mdash; 18 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">18 Oct 2026</span></div>
+<div class="slide" data-idx="250" data-kind="photo"><img src="photos/photo_872@19-10-2026_19-32-44.jpg" alt="Blacktown Special Force &mdash; 19 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">19 Oct 2026</span></div>
+<div class="slide" data-idx="251" data-kind="photo"><img src="photos/photo_873@19-10-2026_22-57-51.jpg" alt="Blacktown Special Force &mdash; 19 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">19 Oct 2026</span></div>
+<div class="slide" data-idx="252" data-kind="photo"><img src="photos/photo_881@22-10-2026_16-58-01.jpg" alt="Blacktown Special Force &mdash; 22 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">22 Oct 2026</span></div>
+<div class="slide" data-idx="253" data-kind="photo"><img src="photos/photo_882@22-10-2026_18-16-59.jpg" alt="Blacktown Special Force &mdash; 22 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">22 Oct 2026</span></div>
+<div class="slide" data-idx="254" data-kind="photo"><img src="photos/photo_885@23-10-2026_15-39-50.jpg" alt="Blacktown Special Force &mdash; 23 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">23 Oct 2026</span></div>
+<div class="slide" data-idx="255" data-kind="photo"><img src="photos/photo_886@23-10-2026_18-01-12.jpg" alt="Blacktown Special Force &mdash; 23 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">23 Oct 2026</span></div>
+<div class="slide" data-idx="256" data-kind="photo"><img src="photos/photo_888@24-10-2026_14-01-13.jpg" alt="Blacktown Special Force &mdash; 24 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">24 Oct 2026</span></div>
+<div class="slide" data-idx="257" data-kind="photo"><img src="photos/photo_889@24-10-2026_14-18-07.jpg" alt="Blacktown Special Force &mdash; 24 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">24 Oct 2026</span></div>
+<div class="slide" data-idx="258" data-kind="photo"><img src="photos/photo_895@24-10-2026_15-37-37.jpg" alt="Blacktown Special Force &mdash; 24 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">24 Oct 2026</span></div>
+<div class="slide" data-idx="259" data-kind="photo"><img src="photos/photo_897@24-10-2026_16-59-46.jpg" alt="Blacktown Special Force &mdash; 24 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">24 Oct 2026</span></div>
+<div class="slide" data-idx="260" data-kind="photo"><img src="photos/photo_898@25-10-2026_17-24-45.jpg" alt="Blacktown Special Force &mdash; 25 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">25 Oct 2026</span></div>
+<div class="slide" data-idx="261" data-kind="photo"><img src="photos/photo_902@26-10-2026_11-56-36.jpg" alt="Blacktown Special Force &mdash; 26 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">26 Oct 2026</span></div>
+<div class="slide" data-idx="262" data-kind="photo"><img src="photos/photo_903@26-10-2026_17-52-51.jpg" alt="Blacktown Special Force &mdash; 26 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">26 Oct 2026</span></div>
+<div class="slide" data-idx="263" data-kind="photo"><img src="photos/photo_906@28-10-2026_16-36-46.jpg" alt="Blacktown Special Force &mdash; 28 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">28 Oct 2026</span></div>
+<div class="slide" data-idx="264" data-kind="photo"><img src="photos/photo_907@28-10-2026_17-38-35.jpg" alt="Blacktown Special Force &mdash; 28 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">28 Oct 2026</span></div>
+<div class="slide" data-idx="265" data-kind="photo"><img src="photos/photo_912@30-10-2026_18-14-19.jpg" alt="Blacktown Special Force &mdash; 30 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">30 Oct 2026</span></div>
+<div class="slide" data-idx="266" data-kind="photo"><img src="photos/photo_913@30-10-2026_19-09-17.jpg" alt="Blacktown Special Force &mdash; 30 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">30 Oct 2026</span></div>
+<div class="slide" data-idx="267" data-kind="photo"><img src="photos/photo_914@30-10-2026_20-02-33.jpg" alt="Blacktown Special Force &mdash; 30 Oct 2026" loading="lazy" decoding="async"><span class="photo-date">30 Oct 2026</span></div>
+<div class="slide" data-idx="268" data-kind="photo"><img src="photos/photo_915@01-11-2026_14-54-03.jpg" alt="Blacktown Special Force &mdash; 01 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">01 Nov 2026</span></div>
+<div class="slide" data-idx="269" data-kind="photo"><img src="photos/photo_916@01-11-2026_15-00-37.jpg" alt="Blacktown Special Force &mdash; 01 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">01 Nov 2026</span></div>
+<div class="slide" data-idx="270" data-kind="photo"><img src="photos/photo_919@01-11-2026_16-42-54.jpg" alt="Blacktown Special Force &mdash; 01 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">01 Nov 2026</span></div>
+<div class="slide" data-idx="271" data-kind="photo"><img src="photos/photo_922@02-11-2026_18-11-00.jpg" alt="Blacktown Special Force &mdash; 02 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">02 Nov 2026</span></div>
+<div class="slide" data-idx="272" data-kind="photo"><img src="photos/photo_924@03-11-2026_16-55-45.jpg" alt="Blacktown Special Force &mdash; 03 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">03 Nov 2026</span></div>
+<div class="slide" data-idx="273" data-kind="photo"><img src="photos/photo_926@03-11-2026_19-03-45.jpg" alt="Blacktown Special Force &mdash; 03 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">03 Nov 2026</span></div>
+<div class="slide" data-idx="274" data-kind="photo"><img src="photos/photo_932@04-11-2026_19-54-21.jpg" alt="Blacktown Special Force &mdash; 04 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">04 Nov 2026</span></div>
+<div class="slide" data-idx="275" data-kind="photo"><img src="photos/photo_934@05-11-2026_16-03-58.jpg" alt="Blacktown Special Force &mdash; 05 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">05 Nov 2026</span></div>
+<div class="slide" data-idx="276" data-kind="photo"><img src="photos/photo_935@05-11-2026_21-35-35.jpg" alt="Blacktown Special Force &mdash; 05 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">05 Nov 2026</span></div>
+<div class="slide" data-idx="277" data-kind="photo"><img src="photos/photo_936@05-11-2026_21-36-17.jpg" alt="Blacktown Special Force &mdash; 05 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">05 Nov 2026</span></div>
+<div class="slide" data-idx="278" data-kind="photo"><img src="photos/photo_938@06-11-2026_10-23-38.jpg" alt="Blacktown Special Force &mdash; 06 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">06 Nov 2026</span></div>
+<div class="slide" data-idx="279" data-kind="photo"><img src="photos/photo_939@06-11-2026_13-47-07.jpg" alt="Blacktown Special Force &mdash; 06 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">06 Nov 2026</span></div>
+<div class="slide" data-idx="280" data-kind="photo"><img src="photos/photo_940@06-11-2026_17-08-00.jpg" alt="Blacktown Special Force &mdash; 06 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">06 Nov 2026</span></div>
+<div class="slide" data-idx="281" data-kind="photo"><img src="photos/photo_943@07-11-2026_19-16-11.jpg" alt="Blacktown Special Force &mdash; 07 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">07 Nov 2026</span></div>
+<div class="slide" data-idx="282" data-kind="photo"><img src="photos/photo_944@07-11-2026_19-16-11.jpg" alt="Blacktown Special Force &mdash; 07 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">07 Nov 2026</span></div>
+<div class="slide" data-idx="283" data-kind="photo"><img src="photos/photo_946@07-11-2026_19-16-11.jpg" alt="Blacktown Special Force &mdash; 07 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">07 Nov 2026</span></div>
+<div class="slide" data-idx="284" data-kind="photo"><img src="photos/photo_949@09-11-2026_00-30-54.jpg" alt="Blacktown Special Force &mdash; 09 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">09 Nov 2026</span></div>
+<div class="slide" data-idx="285" data-kind="photo"><img src="photos/photo_956@09-11-2026_11-46-47.jpg" alt="Blacktown Special Force &mdash; 09 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">09 Nov 2026</span></div>
+<div class="slide" data-idx="286" data-kind="photo"><img src="photos/photo_958@09-11-2026_15-00-47.jpg" alt="Blacktown Special Force &mdash; 09 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">09 Nov 2026</span></div>
+<div class="slide" data-idx="287" data-kind="photo"><img src="photos/photo_959@09-11-2026_16-44-16.jpg" alt="Blacktown Special Force &mdash; 09 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">09 Nov 2026</span></div>
+<div class="slide" data-idx="288" data-kind="photo"><img src="photos/photo_961@10-11-2026_14-02-29.jpg" alt="Blacktown Special Force &mdash; 10 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">10 Nov 2026</span></div>
+<div class="slide" data-idx="289" data-kind="photo"><img src="photos/photo_962@10-11-2026_14-02-45.jpg" alt="Blacktown Special Force &mdash; 10 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">10 Nov 2026</span></div>
+<div class="slide" data-idx="290" data-kind="photo"><img src="photos/photo_963@10-11-2026_16-24-39.jpg" alt="Blacktown Special Force &mdash; 10 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">10 Nov 2026</span></div>
+<div class="slide" data-idx="291" data-kind="photo"><img src="photos/photo_966@11-11-2026_14-07-20.jpg" alt="Blacktown Special Force &mdash; 11 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">11 Nov 2026</span></div>
+<div class="slide" data-idx="292" data-kind="photo"><img src="photos/photo_968@12-11-2026_13-27-16.jpg" alt="Blacktown Special Force &mdash; 12 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">12 Nov 2026</span></div>
+<div class="slide" data-idx="293" data-kind="photo"><img src="photos/photo_969@12-11-2026_16-39-56.jpg" alt="Blacktown Special Force &mdash; 12 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">12 Nov 2026</span></div>
+<div class="slide" data-idx="294" data-kind="photo"><img src="photos/photo_973@15-11-2026_18-17-21.jpg" alt="Blacktown Special Force &mdash; 15 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">15 Nov 2026</span></div>
+<div class="slide" data-idx="295" data-kind="photo"><img src="photos/photo_974@15-11-2026_18-17-22.jpg" alt="Blacktown Special Force &mdash; 15 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">15 Nov 2026</span></div>
+<div class="slide" data-idx="296" data-kind="photo"><img src="photos/photo_979@17-11-2026_19-57-26.jpg" alt="Blacktown Special Force &mdash; 17 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">17 Nov 2026</span></div>
+<div class="slide" data-idx="297" data-kind="photo"><img src="photos/photo_981@18-11-2026_09-06-54.jpg" alt="Blacktown Special Force &mdash; 18 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">18 Nov 2026</span></div>
+<div class="slide" data-idx="298" data-kind="photo"><img src="photos/photo_983@21-11-2026_13-21-29.jpg" alt="Blacktown Special Force &mdash; 21 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">21 Nov 2026</span></div>
+<div class="slide" data-idx="299" data-kind="photo"><img src="photos/photo_984@21-11-2026_15-00-34.jpg" alt="Blacktown Special Force &mdash; 21 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">21 Nov 2026</span></div>
+<div class="slide" data-idx="300" data-kind="photo"><img src="photos/photo_985@23-11-2026_00-47-51.jpg" alt="Blacktown Special Force &mdash; 23 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">23 Nov 2026</span></div>
+<div class="slide" data-idx="301" data-kind="photo"><img src="photos/photo_986@23-11-2026_00-47-52.jpg" alt="Blacktown Special Force &mdash; 23 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">23 Nov 2026</span></div>
+<div class="slide" data-idx="302" data-kind="photo"><img src="photos/photo_2026-11-26_14-30-38.jpg" alt="Blacktown Special Force &mdash; 26 Nov 2026" loading="lazy" decoding="async"><span class="photo-date">26 Nov 2026</span></div></div>
     </div>
     <div class="dots" id="dots">
       <div class="track"><div class="fill" id="dotsFill"></div></div>
-      <span class="count" id="dotsCount">1 / 3</span>
+      <span class="count" id="dotsCount">1 / 303</span>
+    </div>
+    <div class="music-bar">
+      <button class="pill-btn" id="soundToggle" type="button">🔇 Turn Sound on</button>
+      <span class="sound-hint-inline" id="soundHint">👆 tap for music</span>
     </div>
 </main>
 
 <footer class="tag">Blacktown Special Force · Year 43 (2026)</footer>
+
+<!-- hidden rotating background-music players (dual players enable crossfading) -->
+<style>
+  /* Keep YT iframes off the hit-test tree — parent pointer-events:none is NOT inherited by the iframe. */
+  #ytPlayerA, #ytPlayerB{
+    /* keep in-viewport: off-screen / display:none players often refuse to play */
+    position:fixed !important; left:0 !important; bottom:0 !important;
+    width:1px !important; height:1px !important; opacity:0.01 !important;
+    pointer-events:none !important; overflow:hidden !important; z-index:-1 !important;
+  }
+  #ytPlayerA iframe, #ytPlayerB iframe{
+    pointer-events:none !important; width:1px !important; height:1px !important;
+  }
+</style>
+<div id="ytPlayerA" aria-hidden="true"></div>
+<div id="ytPlayerB" aria-hidden="true"></div>
 
 
 <script>
@@ -409,6 +750,284 @@
 
   // Show the carousel straight away
   try{ startCarouselAuto(); }catch(e){}
+
+  /* ---------- background music: Natalia's top 5 songs from her Spotify
+     Wrapped, rotating in a loop with crossfades so there is never a
+     silent gap between tracks (same system as canyoubelabit) ---------- */
+  var YT_VIDEO_IDS=['x_RYZsOfpKY','9nEp9eeGaJk','p-YnaSsGsPU','78wrful9cVU','gS9o1FAszdk'];
+  // order: 1) NOT CUTE ANYMORE - ILLIT  2) NOT ME - ILLIT
+  //        3) u + me = <3 - Olivia Rodrigo (lyric video)
+  //        4) drop dead - Olivia Rodrigo  5) The Man Who Can't Be Moved - The Script
+  var MASTER_VOLUME=45;
+  var CROSSFADE_MS=3000;      // length of the fade between tracks
+  var CROSSFADE_LEAD_S=4;     // start the fade this many seconds before a track ends
+
+  var playerA=null, playerB=null;
+  var aReady=false, bReady=false;
+  var ytStartQueued=false;
+  var activeIsA=true;         // which player is currently the audible one
+  var ytCurrentIdx=0;         // index of the track currently audible
+  var nextPreloadedIdx=null;  // index already cued into the inactive player
+  var crossfading=false;
+  var musicWanted=false;      // true once the music has been asked to play
+  var pollTimer=null;
+  var consecutiveErrors=0;
+  var userMuted=false;        // true only when the visitor taps the toggle off
+  var pageInteracted=false;
+  var soundToggle=document.getElementById('soundToggle');
+  var pendingForceAudible=false;
+
+  function activePlayer(){ return activeIsA ? playerA : playerB; }
+  function inactivePlayer(){ return activeIsA ? playerB : playerA; }
+  function bothReady(){ return aReady && bReady; }
+
+  function loadYouTubeAPI(){
+    if(window.YT && window.YT.Player){ onYouTubeIframeAPIReady(); return; }
+    if(document.getElementById('ytApiScript')) return;
+    var tag=document.createElement('script');
+    tag.id='ytApiScript';
+    tag.src='https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+  window.onYouTubeIframeAPIReady=function(){
+    playerA=new YT.Player('ytPlayerA', {
+      height:'1', width:'1',
+      videoId:YT_VIDEO_IDS[0],
+      playerVars:{ autoplay:0, controls:0, rel:0, playsinline:1, modestbranding:1, disablekb:1 },
+      events:{
+        onReady:function(){ aReady=true; onBothMaybeReady(); },
+        onError:function(){ onPlayerError(true); },
+        onStateChange:function(e){ if(e.data===1) consecutiveErrors=0; }
+      }
+    });
+    playerB=new YT.Player('ytPlayerB', {
+      height:'1', width:'1',
+      videoId:YT_VIDEO_IDS[1],
+      playerVars:{ autoplay:0, controls:0, rel:0, playsinline:1, modestbranding:1, disablekb:1 },
+      events:{
+        onReady:function(){ bReady=true; onBothMaybeReady(); },
+        onError:function(){ onPlayerError(false); },
+        onStateChange:function(e){ if(e.data===1) consecutiveErrors=0; }
+      }
+    });
+  };
+  function onBothMaybeReady(){
+    if(bothReady() && ytStartQueued){
+      ytStartQueued=false;
+      nextPreloadedIdx=1; // player B already holds track index 1
+      startBackgroundMusic(pendingForceAudible);
+    }
+  }
+  function onPlayerError(isA){
+    // a video that refuses to play (e.g. embedding blocked): skip it so
+    // one bad track never stalls the loop
+    if(++consecutiveErrors>YT_VIDEO_IDS.length+2){ stopBackgroundMusic(); return; }
+    var errPlayer=isA ? playerA : playerB;
+    if((isA===activeIsA) && musicWanted){
+      var nextIdx=(ytCurrentIdx+1)%YT_VIDEO_IDS.length;
+      ytCurrentIdx=nextIdx;
+      activeIsA=!activeIsA;
+      var p=activePlayer();
+      try{
+        p.loadVideoById(YT_VIDEO_IDS[nextIdx]);
+        if(soundOn){ p.unMute(); p.setVolume(MASTER_VOLUME); }
+        else { p.mute(); p.setVolume(0); }
+        p.playVideo();
+      }catch(e){}
+      var followIdx=(nextIdx+1)%YT_VIDEO_IDS.length;
+      try{ inactivePlayer().cueVideoById(YT_VIDEO_IDS[followIdx]); nextPreloadedIdx=followIdx; }catch(e){}
+    } else if(nextPreloadedIdx!==null){
+      var altIdx=(nextPreloadedIdx+1)%YT_VIDEO_IDS.length;
+      try{ errPlayer.cueVideoById(YT_VIDEO_IDS[altIdx]); nextPreloadedIdx=altIdx; }catch(e){}
+    }
+  }
+  function startPolling(){
+    clearInterval(pollTimer);
+    pollTimer=setInterval(pollForCrossfade, 400);
+  }
+  function stopPolling(){ clearInterval(pollTimer); }
+
+  function pollForCrossfade(){
+    if(!musicWanted || crossfading) return;
+    var p=activePlayer();
+    if(!p || !p.getDuration) return;
+    try{
+      var dur=p.getDuration();
+      var cur=p.getCurrentTime();
+      if(dur>0 && (dur-cur)<=CROSSFADE_LEAD_S && (dur-cur)>0){
+        beginCrossfade();
+      }
+    }catch(e){}
+  }
+
+  function beginCrossfade(){
+    crossfading=true;
+    var outgoing=activePlayer();
+    var incoming=inactivePlayer();
+    var incomingIdx=(ytCurrentIdx+1)%YT_VIDEO_IDS.length;
+    try{
+      incoming.seekTo(0, true);
+      if(soundOn){
+        incoming.unMute();
+        incoming.setVolume(0);
+      } else {
+        // keep muted for the whole crossfade while sound is off
+        incoming.mute();
+        incoming.setVolume(0);
+      }
+      incoming.playVideo();
+    }catch(e){}
+
+    var steps=20, stepMs=CROSSFADE_MS/steps, i=0;
+    var fadeTimer=setInterval(function(){
+      i++;
+      var t=i/steps;
+      try{
+        if(soundOn){
+          outgoing.setVolume(Math.round(MASTER_VOLUME*(1-t)));
+          incoming.setVolume(Math.round(MASTER_VOLUME*t));
+        } else {
+          // never raise volume / unmute while sound is off
+          outgoing.setVolume(0);
+          incoming.setVolume(0);
+          incoming.mute();
+        }
+      }catch(e){}
+      if(i>=steps){
+        clearInterval(fadeTimer);
+        try{ outgoing.pauseVideo(); }catch(e){}
+        if(!soundOn){
+          try{ incoming.mute(); incoming.setVolume(0); }catch(e){}
+        }
+        activeIsA=!activeIsA;
+        ytCurrentIdx=incomingIdx;
+        crossfading=false;
+        // preload the track after next into whichever player is now inactive
+        var followUpIdx=(ytCurrentIdx+1)%YT_VIDEO_IDS.length;
+        try{
+          inactivePlayer().cueVideoById(YT_VIDEO_IDS[followUpIdx]);
+          nextPreloadedIdx=followUpIdx;
+        }catch(e){}
+      }
+    }, stepMs);
+  }
+
+  function ensureYtPlaying(audible){
+    var p=activePlayer();
+    if(!p || !p.playVideo) return;
+    try{
+      if(audible){
+        p.unMute();
+        p.setVolume(MASTER_VOLUME);
+      } else {
+        p.mute();
+        p.setVolume(0);
+      }
+      p.playVideo();
+      // re-assert after a beat — iOS/Safari often ignores the first unmute
+      setTimeout(function(){
+        try{
+          if(audible){ p.unMute(); p.setVolume(MASTER_VOLUME); p.playVideo(); }
+          else { p.mute(); }
+        }catch(e){}
+      }, 250);
+    }catch(e){}
+  }
+  function applySoundOnUI(){
+    soundOn=true;
+    if(soundToggle){
+      soundToggle.textContent='🔊 Turn Sound off';
+      soundToggle.classList.remove('sound-pulse');
+    }
+    var hint=document.getElementById('soundHint');
+    if(hint) hint.style.display='none';
+  }
+  function applySoundOffUI(){
+    soundOn=false;
+    if(soundToggle){
+      soundToggle.textContent='🔇 Turn Sound on';
+      soundToggle.classList.add('sound-pulse');
+    }
+    var hint=document.getElementById('soundHint');
+    if(hint) hint.style.display='';
+  }
+  function startBackgroundMusic(forceAudible){
+    if(!bothReady()){ ytStartQueued=true; pendingForceAudible=!!forceAudible; return; }
+    musicWanted=true;
+    if(forceAudible){
+      // attempt to start with sound straight away — this succeeds for
+      // returning visitors whose browsers allow it; verify a moment
+      // later and fall back to muted + a pulsing toggle if it did not
+      ensureYtPlaying(true);
+      applySoundOnUI();
+      setTimeout(function(){
+        var p=activePlayer();
+        var actuallyAudible=false;
+        try{
+          actuallyAudible = p && p.getPlayerState()===1 && !p.isMuted();
+          if(p && p.getPlayerState()===1 && p.isMuted()){ p.unMute(); p.setVolume(MASTER_VOLUME); actuallyAudible=!p.isMuted(); }
+        }catch(e){}
+        if(!actuallyAudible && !userMuted){
+          applySoundOffUI();
+          try{ if(p){ p.mute(); p.setVolume(0); p.playVideo(); } }catch(e){}
+        }
+      }, 900);
+    } else {
+      ensureYtPlaying(false);
+      if(soundToggle) soundToggle.classList.add('sound-pulse');
+    }
+    startPolling();
+  }
+  function stopBackgroundMusic(){
+    musicWanted=false;
+    stopPolling();
+    try{ if(playerA && playerA.pauseVideo) playerA.pauseVideo(); }catch(e){}
+    try{ if(playerB && playerB.pauseVideo) playerB.pauseVideo(); }catch(e){}
+  }
+
+  /* first tap/click anywhere brings the sound in (browsers block unmuted
+     autoplay for first-time visitors until they interact with the page) */
+  function markInteracted(){
+    if(pageInteracted) return;
+    pageInteracted=true;
+    document.removeEventListener('click', markInteracted);
+    document.removeEventListener('touchstart', markInteracted);
+    document.removeEventListener('keydown', markInteracted);
+    if(userMuted || soundOn) return;
+    if(!bothReady()){ ytStartQueued=true; pendingForceAudible=true; return; }
+    if(musicWanted){
+      ensureYtPlaying(true);
+      applySoundOnUI();
+      startPolling();
+    } else {
+      startBackgroundMusic(true);
+    }
+  }
+  document.addEventListener('click', markInteracted, {passive:true});
+  document.addEventListener('touchstart', markInteracted, {passive:true});
+  document.addEventListener('keydown', markInteracted, {passive:true});
+
+  if(soundToggle){
+    soundToggle.addEventListener('click', function(){
+      if(soundOn){
+        userMuted=true;
+        applySoundOffUI();
+        try{ if(playerA && playerA.mute){ playerA.mute(); playerA.setVolume(0); } }catch(e){}
+        try{ if(playerB && playerB.mute){ playerB.mute(); playerB.setVolume(0); } }catch(e){}
+      } else {
+        userMuted=false;
+        // this click IS the user gesture browsers require for audible media
+        musicWanted=true;
+        if(!bothReady()){ ytStartQueued=true; pendingForceAudible=true; loadYouTubeAPI(); }
+        else { ensureYtPlaying(true); applySoundOnUI(); startPolling(); }
+      }
+    });
+  }
+
+  // kick the music off as soon as the page loads
+  ytStartQueued=true;
+  pendingForceAudible=true;
+  loadYouTubeAPI();
 
 })();
 </script>
